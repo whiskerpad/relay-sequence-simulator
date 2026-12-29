@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有接点シーケンス演習</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>有接点シーケンス演習</h1>
+  <nav class="parts" aria-label="コース">
+    <button type="button" data-course="build">第1部　回路を組む</button>
+    <button type="button" data-course="repair">第2部　故障を直す</button>
+    <button type="button" data-course="free">自由製作</button>
+  </nav>
+</header>
+<main class="spread">
+  <aside class="index" aria-label="目次">
+    <ol id="toc"></ol>
+    <section id="tank" class="plant" hidden></section>
+    <section id="plant" class="plant" hidden></section>
+  </aside>
+  <section class="plate" aria-label="シーケンス図">
+    <div id="tray" class="tray"></div>
+    <div class="figwrap">
+      <svg id="fig" viewBox="0 0 960 604" role="img" aria-label="シーケンス図"></svg>
+    </div>
+    <div class="caption">
+      <span id="figno"></span>
+      <label class="see"><input type="checkbox" id="showV"> 電位と電流を色で見る</label>
+      <span id="legend" class="legend"><i class="k r"></i>R の電位<i class="k s"></i>S の電位<i class="k cur"></i>電流が流れている</span>
+    </div>
+    <div class="deck">
+      <button type="button" id="power" class="power" aria-pressed="false"></button>
+      <button type="button" id="fuse" hidden>ヒューズを交換する</button>
+      <div id="edit" class="edit"></div>
+    </div>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  </section>
+  <aside class="margin">
+    <div id="text" class="text"></div>
+    <section class="meter" aria-label="テスター">
+      <div class="lcd"><output id="lcd">0.0</output><span id="unit">V</span></div>
+      <div class="dial" role="group" aria-label="測定の種類">
+        <button type="button" data-dial="V">交流電圧 V</button>
+        <button type="button" data-dial="O">抵抗 Ω</button>
+      </div>
+      <p id="leads" class="leads"></p>
+      <button type="button" id="unprobe" class="plain">テスター棒を戻す</button>
+    </section>
+  </aside>
+</main>
+<div id="ghost" class="ghost" hidden></div>
+<script src="engine.js"></script>
+<script src="lessons.js"></script>
+<script src="figure.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
