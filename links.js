@@ -1,0 +1,18 @@
+/* ブログ記事へのリンク。URL が空の間は画面に出ない。公開したら "" の中に https:// から貼る */
+(function (global) {
+  "use strict";
+  const ARTICLE = {
+    manual: { title: "使い方", url: "https://survivor2026fire.com/2026/12/30/relay-sequence-simulator-manual/" }, // 取説
+    hold: { title: "自己保持回路の仕組み", url: "https://survivor2026fire.com/2026/12/30/self-hold-circuit/" },
+    thermal: { title: "サーマルリレー95−96の導通の見方", url: "https://survivor2026fire.com/2026/12/30/thermal-relay-95-96/" },
+    alarm: { title: "排水ポンプの満水警報回路", url: "https://survivor2026fire.com/2026/12/30/high-water-alarm-circuit/" }
+  };
+  /* 課題の id → 記事 */
+  const LESSON = {
+    b4: "hold", b5: "hold", f4: "hold",
+    f2: "thermal", f3: "thermal",
+    drain: "alarm", alarm1: "alarm", alarm2: "alarm", f11: "alarm", f8: "alarm", f9: "alarm"
+  };
+  const ok = (a) => (a && /^https:\/\//.test(a.url) ? a : null);
+  global.RelayLinks = { manual: () => ok(ARTICLE.manual), forLesson: (id) => ok(ARTICLE[LESSON[id]]), ARTICLE };
+})(window);

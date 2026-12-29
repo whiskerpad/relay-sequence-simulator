@@ -25,6 +25,12 @@ button.plain { border: 0; padding: 2px 0; background: none; color: var(--spot); 
 .parts button:hover { background: #3a8c77; }
 .parts button[aria-current="true"] { background: var(--paper); color: var(--ink); font-weight: 700; }
 
+.manual { margin: 0 0 9px auto; color: #fff; text-underline-offset: 4px; }
+.manual:not([hidden]) + .blog { margin-left: 0; }
+.manual:focus-visible { outline-color: #fff; }
+.read { margin-top: 14px; font-size: 13px; }
+.read a { color: var(--spot); }
+
 .spread { flex: 1; min-height: 0; display: grid; grid-template-columns: 216px minmax(0, 1fr) 316px; background: var(--paper); }
 .index { display: flex; flex-direction: column; min-height: 0; padding: 14px 0; background: var(--tint); }
 #toc { flex: 0 1 auto; min-height: 120px; overflow: auto; list-style: none; margin: 0; padding: 0; }

@@ -53,7 +53,7 @@
       S.plant = S.def ? S.def.plant : null; S.tank = S.def ? S.def.tank : null; S.base = S.def;
       S.circuit = store.work[id] ? copy(store.work[id]) : blank();
     }
-    store.last = [course, id]; save();
+    store.last = [course, id]; save(); setAddress(id);
     rebuild(fault);
     say(course === "repair" ? "電源は入っています。まず" + (S.tank ? "左の水槽で水位を変え" : "盤のボタンを操作し") + "て、申告どおりの現象か確かめてください。"
       : store.work[id] && S.circuit.parts.length ? "前回の続きから始めます。" : S.circuit.parts.length ? "灰色の部分は組んであります。上の記号を足して完成させてください。" : "上の記号を図の中へドラッグして置きます。");
@@ -73,6 +73,16 @@
     c.wires.forEach((w, i) => { w.a = t(w.a); w.b = t(w.b); w.id = pre + "w" + (i + 1); });
   }
   const locked = (id) => { const x = S.circuit.parts.concat(S.circuit.wires).find((q) => q.id === id); return !!x && !!x.lock && !repair(); };
+  /* 課題ごとの URL（?lesson=b4 など）。file:// で開いたときなど、使えなければ何もしない */
+  function setAddress(id) {
+    try { history.replaceState(null, "", "?lesson=" + id); } catch (e) { /* 表示には影響しない */ }
+  }
+  function fromAddress() {
+    const id = new URLSearchParams(location.search).get("lesson");
+    if (id === "free") return ["free", "free"];
+    if (BUILD.some((x) => x.id === id)) return ["build", id];
+    return REPAIR.some((x) => x.id === id) ? ["repair", id] : null;
+  }
   function rebuild(fault) {
     const old = S.sim;
     S.sim = new Sim(S.circuit, fault, S.tank);
@@ -735,6 +745,12 @@
       T.innerHTML = `<h2>自由製作</h2><p>記号を図の中へ置き、端子どうしを線でつなぎます。接点を選ぶと、図の下でどの機器の接点かを変えられます。</p><p class="point">負荷を2つ直列にする、R と S を直接つなぐ、自分の b接点でコイルを切る。失敗する回路を試して、何が起きるかを確かめてください。</p>
         <h3>図面の保存</h3><p>作業中の図はこのブラウザに自動で残ります。別のPCへ渡すときはファイルに書き出します。</p><div class="row"><button type="button" data-a="export">ファイルに書き出す</button><button type="button" data-a="import">ファイルを読み込む</button></div><input type="file" id="file" accept=".json" hidden>`;
     }
+    const art = window.RelayLinks.forLesson(S.id);
+    if (art) {
+      const d = document.createElement("p"), a = document.createElement("a");
+      d.className = "read"; d.textContent = "解説記事: "; a.href = art.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = art.title;
+      d.append(a); T.append(d);
+    }
     T.scrollTop = keep;
   }
   function tryFix() {
@@ -836,7 +852,9 @@
     if ((changed || timing) && now - lastDraw > (f === "chat" ? 500 : timing && !changed ? 100 : 0)) { lastDraw = now; draw(); }
   }, 20);
 
-  const l = store.last || ["build", "b1"];
+  const man = window.RelayLinks.manual();
+  if (man) { $("manual").href = man.url; $("manual").textContent = man.title; $("manual").hidden = false; }
+  const l = fromAddress() || store.last || ["build", "b1"];
   const known = l[0] === "free" || (l[0] === "build" ? BUILD : REPAIR).some((x) => x.id === l[1]);
   open(known ? l[0] : "build", known ? l[1] : "b1");
   window.__relay = S; // 動作試験用

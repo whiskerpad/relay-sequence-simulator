@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>有接点シーケンス演習</title>
+<title>有接点シーケンス演習｜リレー回路を組んで直す無料シミュレーター</title>
+<meta name="description" content="リレー回路や自己保持回路をブラウザ上で組んで動かせる、無料の有接点シーケンス シミュレーターです。回路を組む11課題と、テスターで故障を探す11課題で練習できます。登録不要、パソコン向け。">
+<link rel="canonical" href="https://whiskerpad.github.io/relay-sequence-simulator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="有接点シーケンス演習｜リレー回路を組んで直す無料シミュレーター">
+<meta property="og:description" content="リレー回路や自己保持回路をブラウザ上で組んで動かせる、無料の有接点シーケンス シミュレーターです。回路を組む11課題と、テスターで故障を探す11課題で練習できます。登録不要、パソコン向け。">
+<meta property="og:url" content="https://whiskerpad.github.io/relay-sequence-simulator/">
+<meta property="og:image" content="https://whiskerpad.github.io/relay-sequence-simulator/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,6 +23,8 @@
     <button type="button" data-course="repair">第2部　故障を直す</button>
     <button type="button" data-course="free">自由製作</button>
   </nav>
+  <a id="manual" class="manual" target="_blank" rel="noopener" hidden></a>
+  <a class="manual blog" href="https://survivor2026fire.com/" target="_blank" rel="noopener">ブログ「元ビルメン係員の棚卸」</a>
 </header>
 <main class="spread">
   <aside class="index" aria-label="目次">
@@ -55,6 +66,7 @@
 <script src="engine.js"></script>
 <script src="lessons.js"></script>
 <script src="figure.js"></script>
+<script src="links.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
