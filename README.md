@@ -2,6 +2,15 @@
 
 `index.html` をブラウザ（Edge / Chrome）で開くと動きます。インストールとネット接続は不要です。マウスを使うPC向けです。
 
+公開ページ: https://whiskerpad.github.io/relay-sequence-simulator/
+
+## 解説記事
+
+- [シミュレーターの使い方](https://survivor2026fire.com/2026/12/30/relay-sequence-simulator-manual/)
+- [自己保持回路の仕組みを図で解説](https://survivor2026fire.com/2026/12/30/self-hold-circuit/)
+- [サーマルリレー95−96の導通の見方](https://survivor2026fire.com/2026/12/30/thermal-relay-95-96/)
+- [排水ポンプの満水警報回路](https://survivor2026fire.com/2026/12/30/high-water-alarm-circuit/)
+
 ## 内容
 
 - 第1部 回路を組む: 11課題。ランプ点灯からスターデルタ始動まで。「動作を判定する」で、ボタン操作を順に試して合否と理由を表示します。配線の形ではなく動作で判定するので、正しく動けば模範と違う組み方でも合格します。
