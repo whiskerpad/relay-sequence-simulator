@@ -10,6 +10,10 @@
 - [自己保持回路の仕組みを図で解説](https://survivor2026fire.com/2026/12/30/self-hold-circuit/)
 - [サーマルリレー95−96の導通の見方](https://survivor2026fire.com/2026/12/30/thermal-relay-95-96/)
 - [排水ポンプの満水警報回路](https://survivor2026fire.com/2026/12/30/high-water-alarm-circuit/)
+- [a接点とb接点の違いを図で解説](https://survivor2026fire.com/2027/01/01/a-contact-b-contact/)
+- [インターロック回路の仕組みを図で解説](https://survivor2026fire.com/2027/01/01/interlock-circuit/)
+- [スターデルタ始動の制御回路を図で解説](https://survivor2026fire.com/2027/01/01/star-delta-starting/)
+- [タイマー回路の仕組みを図で解説](https://survivor2026fire.com/2027/01/01/timer-relay-circuit/)
 
 ## 内容
 
