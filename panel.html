@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盤で結線する｜有接点シーケンス演習 第3部</title>
+<meta name="description" content="制御盤の端子をクリックして線をつなぐ、無料の結線シミュレーターです。自己保持回路とポンプの起動・停止回路を、リレー、電磁接触器、端子台を使って結線し、電源を入れて動かせます。テスターで盤の故障を探す課題もあります。登録不要、パソコン向け。">
+<link rel="canonical" href="https://whiskerpad.github.io/relay-sequence-simulator/panel.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="盤で結線する｜有接点シーケンス演習 第3部">
+<meta property="og:description" content="制御盤の端子をクリックして線をつなぐ、無料の結線シミュレーターです。自己保持回路とポンプの起動・停止回路を、リレー、電磁接触器、端子台を使って結線し、電源を入れて動かせます。テスターで盤の故障を探す課題もあります。登録不要、パソコン向け。">
+<meta property="og:url" content="https://whiskerpad.github.io/relay-sequence-simulator/panel.html">
+<meta property="og:image" content="https://whiskerpad.github.io/relay-sequence-simulator/ogp.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=20270102a">
+<link rel="stylesheet" href="panel.css?v=20270102a">
+</head>
+<body>
+<header class="top">
+  <h1>有接点シーケンス演習</h1>
+  <nav class="parts" aria-label="コース">
+    <a href="index.html?course=build">第1部　回路を組む</a>
+    <a href="index.html?course=repair">第2部　故障を直す</a>
+    <button type="button" aria-current="true">第3部　盤で結線する</button>
+    <a href="index.html?lesson=free">自由製作</a>
+  </nav>
+  <nav class="links" aria-label="ブログ">
+    <a href="https://survivor2026fire.com/2026/12/30/relay-sequence-simulator-manual/" target="_blank" rel="noopener">取扱説明：ブログ元ビルメン係員の棚卸</a>
+    <a href="https://survivor2026fire.com/contact/" target="_blank" rel="noopener">連絡先</a>
+  </nav>
+</header>
+<main class="bench">
+  <section class="drawing" aria-label="シーケンス図と課題">
+    <nav id="tabs" class="tabs" aria-label="課題"></nav>
+    <svg id="fig" role="img" aria-label="見本のシーケンス図"></svg>
+    <p class="figcap"><b id="cap"></b><span id="figkey"><i class="k todo"></i>まだの線<i class="k"></i>つないだ線　色と番号は線番</span></p>
+    <div id="text" class="text"></div>
+  </section>
+  <section class="plate" aria-label="盤">
+    <div class="figwrap"><svg id="panel" viewBox="0 0 880 620" role="img" aria-label="制御盤"></svg></div>
+    <p class="caption"><span id="where" class="where"></span><span id="pump" class="pumpst" hidden></span><label class="see" id="seeV"><input type="checkbox" id="showV"> 電位を色で見る</label><span id="legend" class="legend" hidden><i class="k r"></i>R の電位<i class="k s"></i>S の電位<i class="k m"></i>途中の電位</span></p>
+    <div class="deck">
+      <button type="button" id="power" class="power" aria-pressed="false">電源を入れる</button>
+      <button type="button" id="fuse" hidden>ヒューズを交換する</button>
+      <button type="button" id="judge" class="main">結線を確かめる</button>
+      <button type="button" id="trip" hidden>過負荷にする</button>
+      <button type="button" id="hint">次の線を見る</button>
+      <div class="edit" id="edit">
+        <button type="button" id="undo">元に戻す</button>
+        <button type="button" id="del">選んだ線を外す</button>
+        <button type="button" id="clear">全部外す</button>
+      </div>
+    </div>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+    <section id="meter" class="meter" aria-label="テスター" hidden>
+      <div class="lcdrow">
+        <div class="lcd"><output id="lcd">0.0</output><span id="unit">V</span></div>
+        <div class="dial" role="group" aria-label="測定の種類"><button type="button" data-dial="V">交流電圧 V</button><button type="button" data-dial="O">抵抗 Ω</button></div>
+      </div>
+      <p id="leads" class="leads"></p>
+      <button type="button" id="unprobe" class="plain">テスター棒を戻す</button>
+    </section>
+  </section>
+</main>
+<script src="engine.js?v=20261230c"></script>
+<script src="figure.js?v=20261230c"></script>
+<script src="links.js?v=20270102a"></script>
+<script src="panel-lessons.js?v=20270102a"></script>
+<script src="panel-view.js?v=20270102a"></script>
+<script src="panel.js?v=20270102a"></script>
+</body>
+</html>

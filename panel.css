@@ -1,0 +1,84 @@
+/* 第3部だけの見た目。共通の色と文字は style.css */
+.bench { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); background: var(--paper); }
+.drawing { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--rule); }
+.drawing #fig { flex: none; height: 48%; }
+.figcap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin: 0 18px; padding: 4px 0; border-top: 1px solid var(--ink); font-size: 12px; }
+.figcap b { font: 700 13px var(--min); }
+.figcap .k { background: var(--ink); vertical-align: middle; }
+.figcap .k.todo { background: repeating-linear-gradient(90deg, #9aa8a2 0 5px, transparent 5px 8px); }
+.k.m { background: #8a3fa0; }
+.drawing .text { padding: 8px 18px 14px; }
+.plate .caption { margin: 0; justify-content: space-between; }
+.where { flex: 1; min-height: 20px; font-weight: 700; }
+.bench .deck { min-height: 44px; }
+.bench #fig, .bench #panel { touch-action: none; user-select: none; }
+
+.fw { fill: none; stroke: #9aa8a2; stroke-width: 1.8; stroke-dasharray: 5 4; }
+.fw.done { stroke: var(--ink); stroke-dasharray: none; stroke-width: 2.2; }
+.hotline { fill: none; stroke: var(--spot); stroke-width: 9; opacity: .3; stroke-linejoin: round; }
+.halo { fill: var(--spot); opacity: .28; }
+.term.hot { fill: var(--spot); }
+.term.armed { fill: var(--spot); stroke-width: 3; }
+
+.box { fill: #f4f6f5; stroke: #51615b; stroke-width: 3; }
+.duct { fill: #dde5e1; stroke: #b4c2bc; }
+.din { fill: #c3ccc8; stroke: #a2aea9; }
+.body { fill: #fff; stroke: #51615b; stroke-width: 1.6; }
+.block { fill: #e9eeec; stroke: #51615b; stroke-width: 1.6; }
+.part.hot .body, .part.hot .block { stroke: var(--spot); stroke-width: 3; }
+.pn { font-size: 16px; font-weight: 700; }
+.pl { font-size: 13px; }
+.no { font-size: 13px; fill: #35443e; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.zone { font: 700 13px var(--min); fill: #35443e; }
+.in { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+.pw { fill: none; stroke: #51615b; stroke-width: 3; stroke-linejoin: round; }
+.pw.lock { stroke: #a9b5b0; }
+.pw.off { opacity: .22; }
+.pw.sel { stroke-width: 5.5; }
+.back { fill: none; stroke: #fff; stroke-width: 5.4; opacity: .9; stroke-linejoin: round; }
+.socket { fill: #4d5459; stroke: #1d2224; stroke-width: 2; }
+.well { fill: #30363a; stroke: #1d2224; stroke-width: 1; }
+.blank { fill: #5b6368; stroke: #23282b; stroke-width: 1.2; }
+.plate2 { fill: #b9c4ca; stroke: #23282b; stroke-width: 1; }
+.case { fill: #e6f3f8; stroke: #7fa3b3; stroke-width: 2.4; }
+.cv { fill: none; stroke: #17201d; stroke-width: 1.7; stroke-linejoin: round; }
+.cv.lit { stroke: var(--spot); stroke-width: 4; }
+.cv.dim { opacity: .3; }
+.cvpin, .cvdot { fill: #17201d; stroke: none; }
+.cvpin.lit, .cvdot.lit { fill: var(--spot); stroke: none; }
+.cvno { fill: #17201d; stroke: none; font-size: 14px; font-weight: 700; }
+.cvno.lit { fill: var(--spot); stroke: #fff; stroke-width: 3px; paint-order: stroke; font-size: 16px; }
+.gt { fill: #fff !important; font-size: 15px; font-weight: 700; }
+.gt.sub { font-size: 12.5px; font-weight: 400; }
+.lead0 { fill: none; stroke: #fff; stroke-width: 6.5; opacity: .9; pointer-events: none; }
+.lead1 { fill: none; stroke: var(--spot); stroke-width: 3; stroke-dasharray: 6 3; pointer-events: none; }
+.mate { fill: none; stroke: #ffd93b; stroke-width: 4; }
+.part.hot .socket { stroke: var(--spot); stroke-width: 4; }
+.metal { fill: #c9cfcc; stroke: #59655f; stroke-width: 1.1; }
+.mini { font-size: 12px; }
+.no.inv { fill: #fff; stroke: none; }
+.steps { margin: 4px 0; padding-left: 20px; font-size: 13px; }
+@media (max-width: 1100px) { .bench { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } .bench .deck button { padding: 4px 8px; } .power { min-width: 116px; } }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 18px 4px; }
+.tabs button { border-color: var(--tint2); padding: 3px 12px; font-size: 13px; }
+.tabs button[aria-current="true"] { background: var(--tint2); border-color: var(--spot); font-weight: 700; }
+.lineno { font-size: 15px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.pw.door { stroke-width: 2.4; }
+.tbody { fill: #b9b39f; stroke: #51615b; stroke-width: 1.6; }
+.pumpst { padding: 0 10px; border: 1px solid var(--rule); }
+.pumpst.on { background: #fbe9e8; border-color: var(--r); color: var(--r); }
+/* 課題3 故障を直す。テスターは盤の下に横長に置く */
+.repair #fig { height: 40%; }
+.repair .meter { display: grid; grid-template-columns: 330px minmax(0, 1fr) auto; gap: 14px; align-items: center; margin: 4px -14px -6px; padding: 8px 14px; }
+.lcdrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
+.repair .lcd { padding: 0 10px; }
+.repair .lcd output { font-size: 28px; }
+.repair .dial { grid-template-columns: 1fr; gap: 4px; margin: 0; }
+.repair .dial button { padding: 1px 4px; font-size: 12px; }
+.repair .leads { white-space: pre-line; min-height: 60px; line-height: 1.6; }
+.todo-list { list-style: none; margin: 4px 0 10px; padding: 0; font-size: 13px; }
+.todo-list li { display: grid; grid-template-columns: 22px 1fr; }
+.todo-list .on { color: var(--spot); font-weight: 700; }
+.probe2 { pointer-events: none; }
+@media (max-width: 1100px) { .repair .meter { grid-template-columns: 250px minmax(0, 1fr); } .repair .leads { min-height: 80px; } .repair #unprobe { grid-column: 1 / -1; justify-self: start; } }
+#ask input { border: 1px solid var(--rule); padding: 3px 6px; border-radius: 2px; }

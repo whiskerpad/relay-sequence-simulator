@@ -19,6 +19,13 @@
     f2: "thermal", f3: "thermal",
     drain: "alarm", alarm1: "alarm", alarm2: "alarm", f11: "alarm", f8: "alarm", f9: "alarm"
   };
+  /* 第1部・第2部の課題 → 第3部（盤で結線する）の課題 */
+  const PANEL = {
+    b4: { title: "この回路を盤で結線する", url: "panel.html?lesson=hold" },
+    b5: { title: "この回路を盤で結線する", url: "panel.html?lesson=pump" },
+    f3: { title: "盤の故障をテスターで探す", url: "panel.html?lesson=repair" },
+    f4: { title: "盤の故障をテスターで探す", url: "panel.html?lesson=repair" }
+  };
   const ok = (a) => (a && /^https:\/\//.test(a.url) ? a : null);
-  global.RelayLinks = { manual: () => ok(ARTICLE.manual), forLesson: (id) => ok(ARTICLE[LESSON[id]]), ARTICLE };
+  global.RelayLinks = { manual: () => ok(ARTICLE.manual), forLesson: (id) => ok(ARTICLE[LESSON[id]]), toPanel: (id) => PANEL[id] || null, ARTICLE };
 })(window);

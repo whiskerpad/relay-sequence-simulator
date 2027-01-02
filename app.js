@@ -78,7 +78,9 @@
     try { history.replaceState(null, "", "?lesson=" + id); } catch (e) { /* 表示には影響しない */ }
   }
   function fromAddress() {
-    const id = new URLSearchParams(location.search).get("lesson");
+    const q = new URLSearchParams(location.search), id = q.get("lesson"), c = q.get("course");
+    /* 第3部のページから戻るとき。タブを押したときと同じく、まだ合格していない最初の課題を開く */
+    if (c === "build" || c === "repair") { const list = c === "build" ? BUILD : REPAIR; return [c, (list.find((l) => !store.done[l.id]) || list[0]).id]; }
     if (id === "free") return ["free", "free"];
     if (BUILD.some((x) => x.id === id)) return ["build", id];
     return REPAIR.some((x) => x.id === id) ? ["repair", id] : null;
@@ -744,6 +746,12 @@
     } else {
       T.innerHTML = `<h2>自由製作</h2><p>記号を図の中へ置き、端子どうしを線でつなぎます。接点を選ぶと、図の下でどの機器の接点かを変えられます。</p><p class="point">負荷を2つ直列にする、R と S を直接つなぐ、自分の b接点でコイルを切る。失敗する回路を試して、何が起きるかを確かめてください。</p>
         <h3>図面の保存</h3><p>作業中の図はこのブラウザに自動で残ります。別のPCへ渡すときはファイルに書き出します。</p><div class="row"><button type="button" data-a="export">ファイルに書き出す</button><button type="button" data-a="import">ファイルを読み込む</button></div><input type="file" id="file" accept=".json" hidden>`;
+    }
+    const bench = window.RelayLinks.toPanel(S.id);
+    if (bench) {
+      const d = document.createElement("p"), a = document.createElement("a");
+      d.className = "read"; d.textContent = "第3部: "; a.href = bench.url; a.textContent = bench.title;
+      d.append(a); T.append(d);
     }
     const art = window.RelayLinks.forLesson(S.id);
     if (art) {
